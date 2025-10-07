@@ -1,0 +1,8 @@
+int a;
+a = 5 + 3;
+print(a);
+if (a >= 8) {
+ print(a);
+} else {
+ print(0);
+}
