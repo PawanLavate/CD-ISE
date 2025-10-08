@@ -468,9 +468,12 @@ int yy_flex_debug = 0;
 char *yytext;
 #line 1 "minilang.l"
 #line 2 "minilang.l"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "minilang.tab.h"
-#line 473 "lex.yy.c"
-#line 474 "lex.yy.c"
+#line 476 "lex.yy.c"
+#line 477 "lex.yy.c"
 
 #define INITIAL 0
 
@@ -687,9 +690,9 @@ YY_DECL
 		}
 
 	{
-#line 5 "minilang.l"
+#line 8 "minilang.l"
 
-#line 693 "lex.yy.c"
+#line 696 "lex.yy.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -748,136 +751,136 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 6 "minilang.l"
-{ return INT; }
+#line 9 "minilang.l"
+{ printf("  INT\n"); return INT; }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 7 "minilang.l"
-{ return IF; }
+#line 10 "minilang.l"
+{ printf("  IF\n"); return IF; }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 8 "minilang.l"
-{ return ELSE; }
+#line 11 "minilang.l"
+{ printf("  ELSE\n"); return ELSE; }
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 9 "minilang.l"
-{ return WHILE; }
+#line 12 "minilang.l"
+{ printf("  WHILE\n"); return WHILE; }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 10 "minilang.l"
-{ return PRINT; }
+#line 13 "minilang.l"
+{ printf("  PRINT\n"); return PRINT; }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 12 "minilang.l"
-{ yylval.num = atoi(yytext); return NUMBER; }
+#line 15 "minilang.l"
+{ printf("  NUMBER (%s)\n", yytext); yylval.num = atoi(yytext); return NUMBER; }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 13 "minilang.l"
-{ yylval.id = strdup(yytext); return ID; }
+#line 16 "minilang.l"
+{ printf("  ID (%s)\n", yytext); yylval.id = strdup(yytext); return ID; }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 15 "minilang.l"
-{ return EQ; }
+#line 18 "minilang.l"
+{ printf("  EQ\n"); return EQ; }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 16 "minilang.l"
-{ return NEQ; }
+#line 19 "minilang.l"
+{ printf("  NEQ\n"); return NEQ; }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 17 "minilang.l"
-{ return GE; }
+#line 20 "minilang.l"
+{ printf("  GE\n"); return GE; }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 18 "minilang.l"
-{ return LE; }
+#line 21 "minilang.l"
+{ printf("  LE\n"); return LE; }
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 19 "minilang.l"
-{ return GT; }
+#line 22 "minilang.l"
+{ printf("  GT\n"); return GT; }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 20 "minilang.l"
-{ return LT; }
+#line 23 "minilang.l"
+{ printf("  LT\n"); return LT; }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 21 "minilang.l"
-{ return ASSIGN; }
+#line 24 "minilang.l"
+{ printf("  ASSIGN\n"); return ASSIGN; }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 22 "minilang.l"
-{ return PLUS; }
+#line 25 "minilang.l"
+{ printf("  PLUS\n"); return PLUS; }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 23 "minilang.l"
-{ return MINUS; }
+#line 26 "minilang.l"
+{ printf("  MINUS\n"); return MINUS; }
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 24 "minilang.l"
-{ return MUL; }
+#line 27 "minilang.l"
+{ printf("  MUL\n"); return MUL; }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 25 "minilang.l"
-{ return DIV; }
+#line 28 "minilang.l"
+{ printf("  DIV\n"); return DIV; }
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 26 "minilang.l"
-{ return SEMICOLON; }
+#line 29 "minilang.l"
+{ printf("  SEMICOLON\n"); return SEMICOLON; }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 27 "minilang.l"
-{ return LPAREN; }
+#line 30 "minilang.l"
+{ printf("  LPAREN\n"); return LPAREN; }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 28 "minilang.l"
-{ return RPAREN; }
+#line 31 "minilang.l"
+{ printf("  RPAREN\n"); return RPAREN; }
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 29 "minilang.l"
-{ return LBRACE; }
+#line 32 "minilang.l"
+{ printf("  LBRACE\n"); return LBRACE; }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 30 "minilang.l"
-{ return RBRACE; }
+#line 33 "minilang.l"
+{ printf("  RBRACE\n"); return RBRACE; }
 	YY_BREAK
 case 24:
 /* rule 24 can match eol */
 YY_RULE_SETUP
-#line 32 "minilang.l"
-; // ignore whitespace
+#line 35 "minilang.l"
+;
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 33 "minilang.l"
-{ printf("Unknown char: %s\n", yytext); }
+#line 36 "minilang.l"
+{ printf("  Unknown character: %s\n", yytext); }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 35 "minilang.l"
+#line 38 "minilang.l"
 ECHO;
 	YY_BREAK
-#line 881 "lex.yy.c"
+#line 884 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1882,7 +1885,8 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 35 "minilang.l"
+#line 38 "minilang.l"
 
 int yywrap() { return 1; }
+
 

@@ -39,7 +39,7 @@
 # define YY_YY_MINILANG_TAB_H_INCLUDED
 /* Debug traces.  */
 #ifndef YYDEBUG
-# define YYDEBUG 0
+# define YYDEBUG 1
 #endif
 #if YYDEBUG
 extern int yydebug;
@@ -54,13 +54,13 @@ extern int yydebug;
     YYEOF = 0,                     /* "end of file"  */
     YYerror = 256,                 /* error  */
     YYUNDEF = 257,                 /* "invalid token"  */
-    INT = 258,                     /* INT  */
-    IF = 259,                      /* IF  */
-    ELSE = 260,                    /* ELSE  */
-    WHILE = 261,                   /* WHILE  */
-    PRINT = 262,                   /* PRINT  */
-    ID = 263,                      /* ID  */
-    NUMBER = 264,                  /* NUMBER  */
+    NUMBER = 258,                  /* NUMBER  */
+    ID = 259,                      /* ID  */
+    INT = 260,                     /* INT  */
+    IF = 261,                      /* IF  */
+    ELSE = 262,                    /* ELSE  */
+    WHILE = 263,                   /* WHILE  */
+    PRINT = 264,                   /* PRINT  */
     ASSIGN = 265,                  /* ASSIGN  */
     PLUS = 266,                    /* PLUS  */
     MINUS = 267,                   /* MINUS  */
@@ -85,7 +85,7 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 11 "minilang.y"
+#line 26 "minilang.y"
 
     int num;
     char *id;

@@ -67,7 +67,15 @@
 
 
 /* First part of user prologue.  */
-#line 2 "minilang.y"
+#line 4 "minilang.y"
+
+    #define RED     "\x1b[31m"
+#define GREEN   "\x1b[32m"
+#define YELLOW  "\x1b[33m"
+#define BLUE    "\x1b[34m"
+#define MAGENTA "\x1b[35m"
+#define CYAN    "\x1b[36m"
+#define RESET   "\x1b[0m"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -76,8 +84,9 @@
 
 int yylex(void);
 void yyerror(const char *s);
+extern int yydebug;
 
-#line 81 "minilang.tab.c"
+#line 90 "minilang.tab.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -108,13 +117,13 @@ enum yysymbol_kind_t
   YYSYMBOL_YYEOF = 0,                      /* "end of file"  */
   YYSYMBOL_YYerror = 1,                    /* error  */
   YYSYMBOL_YYUNDEF = 2,                    /* "invalid token"  */
-  YYSYMBOL_INT = 3,                        /* INT  */
-  YYSYMBOL_IF = 4,                         /* IF  */
-  YYSYMBOL_ELSE = 5,                       /* ELSE  */
-  YYSYMBOL_WHILE = 6,                      /* WHILE  */
-  YYSYMBOL_PRINT = 7,                      /* PRINT  */
-  YYSYMBOL_ID = 8,                         /* ID  */
-  YYSYMBOL_NUMBER = 9,                     /* NUMBER  */
+  YYSYMBOL_NUMBER = 3,                     /* NUMBER  */
+  YYSYMBOL_ID = 4,                         /* ID  */
+  YYSYMBOL_INT = 5,                        /* INT  */
+  YYSYMBOL_IF = 6,                         /* IF  */
+  YYSYMBOL_ELSE = 7,                       /* ELSE  */
+  YYSYMBOL_WHILE = 8,                      /* WHILE  */
+  YYSYMBOL_PRINT = 9,                      /* PRINT  */
   YYSYMBOL_ASSIGN = 10,                    /* ASSIGN  */
   YYSYMBOL_PLUS = 11,                      /* PLUS  */
   YYSYMBOL_MINUS = 12,                     /* MINUS  */
@@ -140,7 +149,8 @@ enum yysymbol_kind_t
   YYSYMBOL_if_stmt = 32,                   /* if_stmt  */
   YYSYMBOL_while_stmt = 33,                /* while_stmt  */
   YYSYMBOL_print_stmt = 34,                /* print_stmt  */
-  YYSYMBOL_expression = 35                 /* expression  */
+  YYSYMBOL_expression = 35,                /* expression  */
+  YYSYMBOL_condition = 36                  /* condition  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -338,7 +348,7 @@ typedef int yy_state_fast_t;
 
 #define YY_ASSERT(E) ((void) (0 && (E)))
 
-#if !defined yyoverflow
+#if 1
 
 /* The parser invokes alloca or malloc; define the necessary symbols.  */
 
@@ -403,7 +413,7 @@ void free (void *); /* INFRINGES ON USER NAME SPACE */
 #   endif
 #  endif
 # endif
-#endif /* !defined yyoverflow */
+#endif /* 1 */
 
 #if (! defined yyoverflow \
      && (! defined __cplusplus \
@@ -468,16 +478,16 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  3
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   141
+#define YYLAST   86
 
 /* YYNTOKENS -- Number of terminals.  */
 #define YYNTOKENS  26
 /* YYNNTS -- Number of nonterminals.  */
-#define YYNNTS  10
+#define YYNNTS  11
 /* YYNRULES -- Number of rules.  */
 #define YYNRULES  28
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  65
+#define YYNSTATES  66
 
 /* YYMAXUTOK -- Last valid token kind.  */
 #define YYMAXUTOK   280
@@ -529,16 +539,16 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int8 yyrline[] =
 {
-       0,    25,    25,    27,    28,    30,    31,    32,    33,    34,
-      36,    38,    43,    44,    47,    49,    51,    52,    53,    54,
-      55,    56,    57,    58,    59,    60,    61,    62,    63
+       0,    42,    42,    44,    45,    47,    48,    49,    50,    51,
+      53,    55,    62,    63,    66,    68,    71,    76,    81,    86,
+      91,    96,    97,   101,   103,   105,   107,   109,   111
 };
 #endif
 
 /** Accessing symbol of state STATE.  */
 #define YY_ACCESSING_SYMBOL(State) YY_CAST (yysymbol_kind_t, yystos[State])
 
-#if YYDEBUG || 0
+#if 1
 /* The user-facing name of the symbol whose (internal) number is
    YYSYMBOL.  No bounds checking.  */
 static const char *yysymbol_name (yysymbol_kind_t yysymbol) YY_ATTRIBUTE_UNUSED;
@@ -547,12 +557,12 @@ static const char *yysymbol_name (yysymbol_kind_t yysymbol) YY_ATTRIBUTE_UNUSED;
    First, the terminals, then, starting at YYNTOKENS, nonterminals.  */
 static const char *const yytname[] =
 {
-  "\"end of file\"", "error", "\"invalid token\"", "INT", "IF", "ELSE",
-  "WHILE", "PRINT", "ID", "NUMBER", "ASSIGN", "PLUS", "MINUS", "MUL",
-  "DIV", "SEMICOLON", "LPAREN", "RPAREN", "LBRACE", "RBRACE", "EQ", "NEQ",
-  "GT", "LT", "GE", "LE", "$accept", "program", "stmt_list", "stmt",
-  "decl_stmt", "assign_stmt", "if_stmt", "while_stmt", "print_stmt",
-  "expression", YY_NULLPTR
+  "\"end of file\"", "error", "\"invalid token\"", "NUMBER", "ID", "INT",
+  "IF", "ELSE", "WHILE", "PRINT", "ASSIGN", "PLUS", "MINUS", "MUL", "DIV",
+  "SEMICOLON", "LPAREN", "RPAREN", "LBRACE", "RBRACE", "EQ", "NEQ", "GT",
+  "LT", "GE", "LE", "$accept", "program", "stmt_list", "stmt", "decl_stmt",
+  "assign_stmt", "if_stmt", "while_stmt", "print_stmt", "expression",
+  "condition", YY_NULLPTR
 };
 
 static const char *
@@ -562,7 +572,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-18)
+#define YYPACT_NINF (-51)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -574,15 +584,15 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 
 /* YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
    STATE-NUM.  */
-static const yytype_int16 yypact[] =
+static const yytype_int8 yypact[] =
 {
-     -18,     5,   133,   -18,    -1,    -8,    -7,    -6,     6,   -18,
-     -18,   -18,   -18,   -18,   -18,    10,    -5,    -5,    -5,    -5,
-     -18,   -18,   -18,    -5,    35,    50,    65,    80,    95,    -5,
-      -5,    -5,    -5,    13,    -5,    -5,    -5,    -5,    -5,    -5,
-      17,    29,   -18,   -18,   110,   110,   110,   110,   -18,   110,
-     110,   110,   110,   110,   110,   -18,   -18,    20,    26,    46,
-     -18,    36,   -18,    34,   -18
+     -51,     3,    73,   -51,     9,    25,    19,    29,    30,   -51,
+     -51,   -51,   -51,   -51,   -51,    -2,    39,    -2,    -2,    -2,
+     -51,   -51,    -2,    -3,   -51,    37,    27,    35,    52,    59,
+      -2,    -2,    -2,    -2,   -51,    -2,    -2,    -2,    -2,    -2,
+      -2,    38,    49,    40,   -51,    72,    72,    72,    72,    72,
+      72,    72,    72,    72,    72,   -51,   -51,   -51,    22,    28,
+      61,   -51,    56,   -51,    34,   -51
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -592,23 +602,25 @@ static const yytype_int8 yydefact[] =
 {
        4,     0,     2,     1,     0,     0,     0,     0,     0,     3,
        5,     6,     7,     8,     9,     0,     0,     0,     0,     0,
-      10,    21,    20,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,    11,    22,    16,    17,    18,    19,     4,    23,
-      24,    25,    26,    27,    28,     4,    15,     0,     0,    12,
-      14,     0,     4,     0,    13
+      20,    21,     0,     0,    10,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,    11,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,    22,    16,    17,    18,    19,    25,
+      26,    27,    28,    23,    24,     4,     4,    15,     0,     0,
+      12,    14,     0,     4,     0,    13
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-     -18,   -18,   -12,   -18,   -18,   -18,   -18,   -18,   -18,   -17
+     -51,   -51,   -50,   -51,   -51,   -51,   -51,   -51,   -51,   -15,
+      57
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_int8 yydefgoto[] =
 {
-       0,     1,     2,     9,    10,    11,    12,    13,    14,    24
+       0,     1,     2,     9,    10,    11,    12,    13,    14,    25,
+      26
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -616,53 +628,41 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int8 yytable[] =
 {
-      25,    26,    27,    21,    22,     3,    28,    15,    16,    17,
-      18,    23,    44,    45,    46,    47,    19,    49,    50,    51,
-      52,    53,    54,     4,     5,    20,     6,     7,     8,     4,
-       5,    48,     6,     7,     8,    55,    57,     4,     5,    59,
-       6,     7,     8,    58,    56,    60,    29,    30,    31,    32,
-      63,    61,    33,    64,    62,    34,    35,    36,    37,    38,
-      39,    29,    30,    31,    32,     0,     0,    40,     0,     0,
-      34,    35,    36,    37,    38,    39,    29,    30,    31,    32,
-       0,     0,    41,     0,     0,    34,    35,    36,    37,    38,
-      39,    29,    30,    31,    32,    42,     0,     0,     0,     0,
-      34,    35,    36,    37,    38,    39,    29,    30,    31,    32,
-       0,     0,    43,     0,     0,    34,    35,    36,    37,    38,
-      39,    29,    30,    31,    32,     0,     0,     0,     0,     0,
-      34,    35,    36,    37,    38,    39,     4,     5,     0,     6,
-       7,     8
+      23,    20,    21,     3,    28,    58,    59,    29,    30,    31,
+      32,    33,    34,    64,    22,    45,    46,    47,    48,    15,
+      49,    50,    51,    52,    53,    54,     4,     5,     6,    16,
+       7,     8,     4,     5,     6,    17,     7,     8,     4,     5,
+       6,    60,     7,     8,    41,    18,    19,    61,    30,    31,
+      32,    33,    42,    65,    24,    57,    55,    35,    36,    37,
+      38,    39,    40,    30,    31,    32,    33,    56,    62,    43,
+      30,    31,    32,    33,    63,    27,    44,     4,     5,     6,
+       0,     7,     8,    30,    31,    32,    33
 };
 
 static const yytype_int8 yycheck[] =
 {
-      17,    18,    19,     8,     9,     0,    23,     8,    16,    16,
-      16,    16,    29,    30,    31,    32,    10,    34,    35,    36,
-      37,    38,    39,     3,     4,    15,     6,     7,     8,     3,
-       4,    18,     6,     7,     8,    18,    48,     3,     4,    19,
-       6,     7,     8,    55,    15,    19,    11,    12,    13,    14,
-      62,     5,    17,    19,    18,    20,    21,    22,    23,    24,
-      25,    11,    12,    13,    14,    -1,    -1,    17,    -1,    -1,
-      20,    21,    22,    23,    24,    25,    11,    12,    13,    14,
-      -1,    -1,    17,    -1,    -1,    20,    21,    22,    23,    24,
-      25,    11,    12,    13,    14,    15,    -1,    -1,    -1,    -1,
-      20,    21,    22,    23,    24,    25,    11,    12,    13,    14,
-      -1,    -1,    17,    -1,    -1,    20,    21,    22,    23,    24,
-      25,    11,    12,    13,    14,    -1,    -1,    -1,    -1,    -1,
-      20,    21,    22,    23,    24,    25,     3,     4,    -1,     6,
-       7,     8
+      15,     3,     4,     0,    19,    55,    56,    22,    11,    12,
+      13,    14,    15,    63,    16,    30,    31,    32,    33,    10,
+      35,    36,    37,    38,    39,    40,     4,     5,     6,     4,
+       8,     9,     4,     5,     6,    16,     8,     9,     4,     5,
+       6,    19,     8,     9,    17,    16,    16,    19,    11,    12,
+      13,    14,    17,    19,    15,    15,    18,    20,    21,    22,
+      23,    24,    25,    11,    12,    13,    14,    18,     7,    17,
+      11,    12,    13,    14,    18,    18,    17,     4,     5,     6,
+      -1,     8,     9,    11,    12,    13,    14
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
-       0,    27,    28,     0,     3,     4,     6,     7,     8,    29,
-      30,    31,    32,    33,    34,     8,    16,    16,    16,    10,
-      15,     8,     9,    16,    35,    35,    35,    35,    35,    11,
-      12,    13,    14,    17,    20,    21,    22,    23,    24,    25,
-      17,    17,    15,    17,    35,    35,    35,    35,    18,    35,
-      35,    35,    35,    35,    35,    18,    15,    28,    28,    19,
-      19,     5,    18,    28,    19
+       0,    27,    28,     0,     4,     5,     6,     8,     9,    29,
+      30,    31,    32,    33,    34,    10,     4,    16,    16,    16,
+       3,     4,    16,    35,    15,    35,    36,    36,    35,    35,
+      11,    12,    13,    14,    15,    20,    21,    22,    23,    24,
+      25,    17,    17,    17,    17,    35,    35,    35,    35,    35,
+      35,    35,    35,    35,    35,    18,    18,    15,    28,    28,
+      19,    19,     7,    18,    28,    19
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
@@ -670,7 +670,7 @@ static const yytype_int8 yyr1[] =
 {
        0,    26,    27,    28,    28,    29,    29,    29,    29,    29,
       30,    31,    32,    32,    33,    34,    35,    35,    35,    35,
-      35,    35,    35,    35,    35,    35,    35,    35,    35
+      35,    35,    35,    36,    36,    36,    36,    36,    36
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
@@ -861,8 +861,275 @@ int yydebug;
 #endif
 
 
+/* Context of a parse error.  */
+typedef struct
+{
+  yy_state_t *yyssp;
+  yysymbol_kind_t yytoken;
+} yypcontext_t;
+
+/* Put in YYARG at most YYARGN of the expected tokens given the
+   current YYCTX, and return the number of tokens stored in YYARG.  If
+   YYARG is null, return the number of expected tokens (guaranteed to
+   be less than YYNTOKENS).  Return YYENOMEM on memory exhaustion.
+   Return 0 if there are more than YYARGN expected tokens, yet fill
+   YYARG up to YYARGN. */
+static int
+yypcontext_expected_tokens (const yypcontext_t *yyctx,
+                            yysymbol_kind_t yyarg[], int yyargn)
+{
+  /* Actual size of YYARG. */
+  int yycount = 0;
+  int yyn = yypact[+*yyctx->yyssp];
+  if (!yypact_value_is_default (yyn))
+    {
+      /* Start YYX at -YYN if negative to avoid negative indexes in
+         YYCHECK.  In other words, skip the first -YYN actions for
+         this state because they are default actions.  */
+      int yyxbegin = yyn < 0 ? -yyn : 0;
+      /* Stay within bounds of both yycheck and yytname.  */
+      int yychecklim = YYLAST - yyn + 1;
+      int yyxend = yychecklim < YYNTOKENS ? yychecklim : YYNTOKENS;
+      int yyx;
+      for (yyx = yyxbegin; yyx < yyxend; ++yyx)
+        if (yycheck[yyx + yyn] == yyx && yyx != YYSYMBOL_YYerror
+            && !yytable_value_is_error (yytable[yyx + yyn]))
+          {
+            if (!yyarg)
+              ++yycount;
+            else if (yycount == yyargn)
+              return 0;
+            else
+              yyarg[yycount++] = YY_CAST (yysymbol_kind_t, yyx);
+          }
+    }
+  if (yyarg && yycount == 0 && 0 < yyargn)
+    yyarg[0] = YYSYMBOL_YYEMPTY;
+  return yycount;
+}
 
 
+
+
+#ifndef yystrlen
+# if defined __GLIBC__ && defined _STRING_H
+#  define yystrlen(S) (YY_CAST (YYPTRDIFF_T, strlen (S)))
+# else
+/* Return the length of YYSTR.  */
+static YYPTRDIFF_T
+yystrlen (const char *yystr)
+{
+  YYPTRDIFF_T yylen;
+  for (yylen = 0; yystr[yylen]; yylen++)
+    continue;
+  return yylen;
+}
+# endif
+#endif
+
+#ifndef yystpcpy
+# if defined __GLIBC__ && defined _STRING_H && defined _GNU_SOURCE
+#  define yystpcpy stpcpy
+# else
+/* Copy YYSRC to YYDEST, returning the address of the terminating '\0' in
+   YYDEST.  */
+static char *
+yystpcpy (char *yydest, const char *yysrc)
+{
+  char *yyd = yydest;
+  const char *yys = yysrc;
+
+  while ((*yyd++ = *yys++) != '\0')
+    continue;
+
+  return yyd - 1;
+}
+# endif
+#endif
+
+#ifndef yytnamerr
+/* Copy to YYRES the contents of YYSTR after stripping away unnecessary
+   quotes and backslashes, so that it's suitable for yyerror.  The
+   heuristic is that double-quoting is unnecessary unless the string
+   contains an apostrophe, a comma, or backslash (other than
+   backslash-backslash).  YYSTR is taken from yytname.  If YYRES is
+   null, do not copy; instead, return the length of what the result
+   would have been.  */
+static YYPTRDIFF_T
+yytnamerr (char *yyres, const char *yystr)
+{
+  if (*yystr == '"')
+    {
+      YYPTRDIFF_T yyn = 0;
+      char const *yyp = yystr;
+      for (;;)
+        switch (*++yyp)
+          {
+          case '\'':
+          case ',':
+            goto do_not_strip_quotes;
+
+          case '\\':
+            if (*++yyp != '\\')
+              goto do_not_strip_quotes;
+            else
+              goto append;
+
+          append:
+          default:
+            if (yyres)
+              yyres[yyn] = *yyp;
+            yyn++;
+            break;
+
+          case '"':
+            if (yyres)
+              yyres[yyn] = '\0';
+            return yyn;
+          }
+    do_not_strip_quotes: ;
+    }
+
+  if (yyres)
+    return yystpcpy (yyres, yystr) - yyres;
+  else
+    return yystrlen (yystr);
+}
+#endif
+
+
+static int
+yy_syntax_error_arguments (const yypcontext_t *yyctx,
+                           yysymbol_kind_t yyarg[], int yyargn)
+{
+  /* Actual size of YYARG. */
+  int yycount = 0;
+  /* There are many possibilities here to consider:
+     - If this state is a consistent state with a default action, then
+       the only way this function was invoked is if the default action
+       is an error action.  In that case, don't check for expected
+       tokens because there are none.
+     - The only way there can be no lookahead present (in yychar) is if
+       this state is a consistent state with a default action.  Thus,
+       detecting the absence of a lookahead is sufficient to determine
+       that there is no unexpected or expected token to report.  In that
+       case, just report a simple "syntax error".
+     - Don't assume there isn't a lookahead just because this state is a
+       consistent state with a default action.  There might have been a
+       previous inconsistent state, consistent state with a non-default
+       action, or user semantic action that manipulated yychar.
+     - Of course, the expected token list depends on states to have
+       correct lookahead information, and it depends on the parser not
+       to perform extra reductions after fetching a lookahead from the
+       scanner and before detecting a syntax error.  Thus, state merging
+       (from LALR or IELR) and default reductions corrupt the expected
+       token list.  However, the list is correct for canonical LR with
+       one exception: it will still contain any token that will not be
+       accepted due to an error action in a later state.
+  */
+  if (yyctx->yytoken != YYSYMBOL_YYEMPTY)
+    {
+      int yyn;
+      if (yyarg)
+        yyarg[yycount] = yyctx->yytoken;
+      ++yycount;
+      yyn = yypcontext_expected_tokens (yyctx,
+                                        yyarg ? yyarg + 1 : yyarg, yyargn - 1);
+      if (yyn == YYENOMEM)
+        return YYENOMEM;
+      else
+        yycount += yyn;
+    }
+  return yycount;
+}
+
+/* Copy into *YYMSG, which is of size *YYMSG_ALLOC, an error message
+   about the unexpected token YYTOKEN for the state stack whose top is
+   YYSSP.
+
+   Return 0 if *YYMSG was successfully written.  Return -1 if *YYMSG is
+   not large enough to hold the message.  In that case, also set
+   *YYMSG_ALLOC to the required number of bytes.  Return YYENOMEM if the
+   required number of bytes is too large to store.  */
+static int
+yysyntax_error (YYPTRDIFF_T *yymsg_alloc, char **yymsg,
+                const yypcontext_t *yyctx)
+{
+  enum { YYARGS_MAX = 5 };
+  /* Internationalized format string. */
+  const char *yyformat = YY_NULLPTR;
+  /* Arguments of yyformat: reported tokens (one for the "unexpected",
+     one per "expected"). */
+  yysymbol_kind_t yyarg[YYARGS_MAX];
+  /* Cumulated lengths of YYARG.  */
+  YYPTRDIFF_T yysize = 0;
+
+  /* Actual size of YYARG. */
+  int yycount = yy_syntax_error_arguments (yyctx, yyarg, YYARGS_MAX);
+  if (yycount == YYENOMEM)
+    return YYENOMEM;
+
+  switch (yycount)
+    {
+#define YYCASE_(N, S)                       \
+      case N:                               \
+        yyformat = S;                       \
+        break
+    default: /* Avoid compiler warnings. */
+      YYCASE_(0, YY_("syntax error"));
+      YYCASE_(1, YY_("syntax error, unexpected %s"));
+      YYCASE_(2, YY_("syntax error, unexpected %s, expecting %s"));
+      YYCASE_(3, YY_("syntax error, unexpected %s, expecting %s or %s"));
+      YYCASE_(4, YY_("syntax error, unexpected %s, expecting %s or %s or %s"));
+      YYCASE_(5, YY_("syntax error, unexpected %s, expecting %s or %s or %s or %s"));
+#undef YYCASE_
+    }
+
+  /* Compute error message size.  Don't count the "%s"s, but reserve
+     room for the terminator.  */
+  yysize = yystrlen (yyformat) - 2 * yycount + 1;
+  {
+    int yyi;
+    for (yyi = 0; yyi < yycount; ++yyi)
+      {
+        YYPTRDIFF_T yysize1
+          = yysize + yytnamerr (YY_NULLPTR, yytname[yyarg[yyi]]);
+        if (yysize <= yysize1 && yysize1 <= YYSTACK_ALLOC_MAXIMUM)
+          yysize = yysize1;
+        else
+          return YYENOMEM;
+      }
+  }
+
+  if (*yymsg_alloc < yysize)
+    {
+      *yymsg_alloc = 2 * yysize;
+      if (! (yysize <= *yymsg_alloc
+             && *yymsg_alloc <= YYSTACK_ALLOC_MAXIMUM))
+        *yymsg_alloc = YYSTACK_ALLOC_MAXIMUM;
+      return -1;
+    }
+
+  /* Avoid sprintf, as that infringes on the user's name space.
+     Don't have undefined behavior even if the translation
+     produced a string with the wrong number of "%s"s.  */
+  {
+    char *yyp = *yymsg;
+    int yyi = 0;
+    while ((*yyp = *yyformat) != '\0')
+      if (*yyp == '%' && yyformat[1] == 's' && yyi < yycount)
+        {
+          yyp += yytnamerr (yyp, yytname[yyarg[yyi++]]);
+          yyformat += 2;
+        }
+      else
+        {
+          ++yyp;
+          ++yyformat;
+        }
+  }
+  return 0;
+}
 
 
 /*-----------------------------------------------.
@@ -931,7 +1198,10 @@ yyparse (void)
      action routines.  */
   YYSTYPE yyval;
 
-
+  /* Buffer for error messages, and its allocated size.  */
+  char yymsgbuf[128];
+  char *yymsg = yymsgbuf;
+  YYPTRDIFF_T yymsg_alloc = sizeof yymsgbuf;
 
 #define YYPOPSTACK(N)   (yyvsp -= (N), yyssp -= (N))
 
@@ -1142,22 +1412,128 @@ yyreduce:
   switch (yyn)
     {
   case 10: /* decl_stmt: INT ID SEMICOLON  */
-#line 36 "minilang.y"
+#line 53 "minilang.y"
                              { insert_symbol((yyvsp[-1].id), "int"); }
-#line 1148 "minilang.tab.c"
+#line 1418 "minilang.tab.c"
     break;
 
   case 11: /* assign_stmt: ID ASSIGN expression SEMICOLON  */
-#line 38 "minilang.y"
+#line 55 "minilang.y"
                                              {
                 if (!check_symbol((yyvsp[-3].id)))
                     printf("Error: variable %s not declared\n", (yyvsp[-3].id));
+                else 
+                    generate_intermediate_code((yyvsp[-3].id), (yyvsp[-1].id));
              }
-#line 1157 "minilang.tab.c"
+#line 1429 "minilang.tab.c"
+    break;
+
+  case 16: /* expression: expression PLUS expression  */
+#line 71 "minilang.y"
+                                     { 
+        char temp[100];
+        sprintf(temp, "%s + %s", (yyvsp[-2].id), (yyvsp[0].id));
+        (yyval.id) = strdup(temp);
+      }
+#line 1439 "minilang.tab.c"
+    break;
+
+  case 17: /* expression: expression MINUS expression  */
+#line 76 "minilang.y"
+                                     { 
+        char temp[100];
+        sprintf(temp, "%s - %s", (yyvsp[-2].id), (yyvsp[0].id));
+        (yyval.id) = strdup(temp);
+      }
+#line 1449 "minilang.tab.c"
+    break;
+
+  case 18: /* expression: expression MUL expression  */
+#line 81 "minilang.y"
+                                     { 
+        char temp[100];
+        sprintf(temp, "%s * %s", (yyvsp[-2].id), (yyvsp[0].id));
+        (yyval.id) = strdup(temp);
+      }
+#line 1459 "minilang.tab.c"
+    break;
+
+  case 19: /* expression: expression DIV expression  */
+#line 86 "minilang.y"
+                                     { 
+        char temp[100];
+        sprintf(temp, "%s / %s", (yyvsp[-2].id), (yyvsp[0].id));
+        (yyval.id) = strdup(temp);
+      }
+#line 1469 "minilang.tab.c"
+    break;
+
+  case 20: /* expression: NUMBER  */
+#line 91 "minilang.y"
+                                     {
+        char buf[32];
+        sprintf(buf, "%d", (yyvsp[0].num));
+        (yyval.id) = strdup(buf);
+      }
+#line 1479 "minilang.tab.c"
+    break;
+
+  case 21: /* expression: ID  */
+#line 96 "minilang.y"
+                                     { (yyval.id) = (yyvsp[0].id); }
+#line 1485 "minilang.tab.c"
+    break;
+
+  case 22: /* expression: LPAREN expression RPAREN  */
+#line 97 "minilang.y"
+                                     { (yyval.id) = (yyvsp[-1].id); }
+#line 1491 "minilang.tab.c"
+    break;
+
+  case 23: /* condition: expression GE expression  */
+#line 101 "minilang.y"
+                               { 
+        char temp[100]; sprintf(temp, "%s >= %s", (yyvsp[-2].id), (yyvsp[0].id)); (yyval.id) = strdup(temp); }
+#line 1498 "minilang.tab.c"
+    break;
+
+  case 24: /* condition: expression LE expression  */
+#line 103 "minilang.y"
+                               { 
+        char temp[100]; sprintf(temp, "%s <= %s", (yyvsp[-2].id), (yyvsp[0].id)); (yyval.id) = strdup(temp); }
+#line 1505 "minilang.tab.c"
+    break;
+
+  case 25: /* condition: expression EQ expression  */
+#line 105 "minilang.y"
+                               { 
+        char temp[100]; sprintf(temp, "%s == %s", (yyvsp[-2].id), (yyvsp[0].id)); (yyval.id) = strdup(temp); }
+#line 1512 "minilang.tab.c"
+    break;
+
+  case 26: /* condition: expression NEQ expression  */
+#line 107 "minilang.y"
+                                { 
+        char temp[100]; sprintf(temp, "%s != %s", (yyvsp[-2].id), (yyvsp[0].id)); (yyval.id) = strdup(temp); }
+#line 1519 "minilang.tab.c"
+    break;
+
+  case 27: /* condition: expression GT expression  */
+#line 109 "minilang.y"
+                               { 
+        char temp[100]; sprintf(temp, "%s > %s", (yyvsp[-2].id), (yyvsp[0].id)); (yyval.id) = strdup(temp); }
+#line 1526 "minilang.tab.c"
+    break;
+
+  case 28: /* condition: expression LT expression  */
+#line 111 "minilang.y"
+                               { 
+        char temp[100]; sprintf(temp, "%s < %s", (yyvsp[-2].id), (yyvsp[0].id)); (yyval.id) = strdup(temp); }
+#line 1533 "minilang.tab.c"
     break;
 
 
-#line 1161 "minilang.tab.c"
+#line 1537 "minilang.tab.c"
 
       default: break;
     }
@@ -1204,7 +1580,37 @@ yyerrlab:
   if (!yyerrstatus)
     {
       ++yynerrs;
-      yyerror (YY_("syntax error"));
+      {
+        yypcontext_t yyctx
+          = {yyssp, yytoken};
+        char const *yymsgp = YY_("syntax error");
+        int yysyntax_error_status;
+        yysyntax_error_status = yysyntax_error (&yymsg_alloc, &yymsg, &yyctx);
+        if (yysyntax_error_status == 0)
+          yymsgp = yymsg;
+        else if (yysyntax_error_status == -1)
+          {
+            if (yymsg != yymsgbuf)
+              YYSTACK_FREE (yymsg);
+            yymsg = YY_CAST (char *,
+                             YYSTACK_ALLOC (YY_CAST (YYSIZE_T, yymsg_alloc)));
+            if (yymsg)
+              {
+                yysyntax_error_status
+                  = yysyntax_error (&yymsg_alloc, &yymsg, &yyctx);
+                yymsgp = yymsg;
+              }
+            else
+              {
+                yymsg = yymsgbuf;
+                yymsg_alloc = sizeof yymsgbuf;
+                yysyntax_error_status = YYENOMEM;
+              }
+          }
+        yyerror (yymsgp);
+        if (yysyntax_error_status == YYENOMEM)
+          YYNOMEM;
+      }
     }
 
   if (yyerrstatus == 3)
@@ -1346,18 +1752,46 @@ yyreturnlab:
   if (yyss != yyssa)
     YYSTACK_FREE (yyss);
 #endif
-
+  if (yymsg != yymsgbuf)
+    YYSTACK_FREE (yymsg);
   return yyresult;
 }
 
-#line 64 "minilang.y"
+#line 115 "minilang.y"
+
 
 void yyerror(const char *s) {
     fprintf(stderr, "Syntax error: %s\n", s);
 }
 
-int main() {
-    yyparse();
-    print_symbol_table();
+int main(void) {
+    printf(MAGENTA "\n╔════════════════════════════════════════╗\n" RESET);
+printf(YELLOW "║        MiniLang Compiler v1.0          ║\n" RESET);
+printf(MAGENTA "╚════════════════════════════════════════╝\n\n" RESET);
+
+    printf("\n" CYAN "[Phase 1] Lexical Analysis" RESET "\n");
+printf("----------------------------------------\n");
+printf(GREEN "Tokens Identified:\n" RESET);
+
+printf("\n" CYAN "[Phase 2] Syntax Analysis" RESET "\n");
+printf("----------------------------------------\n");
+if (yyparse() == 0)
+    printf(GREEN "Syntax Analysis Successful ✅\n" RESET);
+else
+    printf(RED "❌ Syntax Error Detected\n" RESET);
+
+printf("\n" CYAN "[Phase 3] Semantic Analysis" RESET "\n");
+printf("----------------------------------------\n");
+display_symbol_table();
+
+printf("\n" CYAN "[Phase 4] Intermediate Code Generation" RESET "\n");
+printf("----------------------------------------\n");
+printf(YELLOW "(Generated during parsing)\n" RESET);
+
+printf("\n" CYAN "[Phase 5] Compilation Summary" RESET "\n");
+printf("----------------------------------------\n");
+printf(GREEN "✅ Compilation Completed Successfully!\n" RESET);
+
+
     return 0;
 }
